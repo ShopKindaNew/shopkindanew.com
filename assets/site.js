@@ -35,3 +35,13 @@ if (sForm) {
     out.textContent = "Your email app should open with your note ready to send. Thank you, every suggestion gets read.";
   });
 }
+
+/* Home page: launch list. Opens a pre-filled email (no data is stored on this site). */
+const lForm = document.getElementById("launch");
+if (lForm) lForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const em = lForm.querySelector("#l-email").value.trim(), out = lForm.querySelector(".form-msg");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.textContent = "Add a valid email first."; return; }
+  location.href = "mailto:" + KN.email + "?subject=" + encodeURIComponent("Add me to the Kinda New launch list") + "&body=" + encodeURIComponent("Please add " + em + " to the launch list and my $5 store credit.");
+  out.textContent = "Your email app should open with the note ready. Hit send and you're on the list.";
+});
