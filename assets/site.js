@@ -1,3 +1,7 @@
+/* Keep anchor jumps just below the sticky header */
+const setHdr = () => document.documentElement.style.setProperty("--hdr", document.querySelector(".site-header").offsetHeight + "px");
+setHdr(); addEventListener("resize", setHdr);
+
 /* Kinda New site settings. Paste the real form links here when they exist. */
 const KN = {
   intakeFormUrl: "",      // Tally seller intake form, e.g. "https://tally.so/r/xxxxxx"
