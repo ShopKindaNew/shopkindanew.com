@@ -5,6 +5,7 @@ setHdr(); addEventListener("resize", setHdr);
 /* Kinda New site settings. Paste the real form links here when they exist. */
 const KN = {
   intakeFormUrl: "",      // Tally seller intake form, e.g. "https://tally.so/r/xxxxxx"
+  launchListUrl: "",      // Google Apps Script web app URL for the launch list sheet (ends in /exec)
   email: "hello@shopkindanew.com"
 };
 
@@ -40,11 +41,22 @@ if (sForm) {
   });
 }
 
-/* Home page: launch list. Opens a pre-filled email (no data is stored on this site). */
+/* Home page: launch list. Saves the email to the Kinda New launch list sheet,
+   or opens a pre-filled email if the sheet link isn't set. */
 document.querySelectorAll("form.launch").forEach(lForm => lForm.addEventListener("submit", e => {
   e.preventDefault();
-  const em = lForm.querySelector("input[type=email]").value.trim(), out = lForm.querySelector(".form-msg");
+  const input = lForm.querySelector("input[type=email]"), btn = lForm.querySelector("button[type=submit]"), out = lForm.querySelector(".form-msg");
+  const em = input.value.trim();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.textContent = "Add a valid email first."; return; }
-  location.href = "mailto:" + KN.email + "?subject=" + encodeURIComponent("Add me to the Kinda New launch list") + "&body=" + encodeURIComponent("Please add " + em + " to the launch list and my $5 store credit.");
-  out.textContent = "Your email app should open with the note ready. Hit send and you're on the list.";
+  if (!KN.launchListUrl) {
+    location.href = "mailto:" + KN.email + "?subject=" + encodeURIComponent("Add me to the Kinda New launch list") + "&body=" + encodeURIComponent("Please add " + em + " to the launch list and my $5 store credit.");
+    out.textContent = "Your email app should open with the note ready. Hit send and you're on the list.";
+    return;
+  }
+  btn.disabled = true; out.textContent = "Adding you…";
+  const source = lForm.id === "launch" ? "website-top" : "website-bottom";
+  fetch(KN.launchListUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ email: em, source }) })
+    .then(() => { input.value = ""; out.textContent = "You're on the list! We'll email your download link and $5 credit at launch."; })
+    .catch(() => { out.textContent = "That didn't go through. Try again, or email " + KN.email + "."; })
+    .finally(() => { btn.disabled = false; });
 }));
