@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=4">
+<link rel="stylesheet" href="assets/site.css?v=5">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -22,6 +22,7 @@
     <p class="eyebrow">Local resale · app coming soon</p>
     <h1>Sell your stuff without the stranger danger.</h1>
     <p class="lead">Snap it, price it, drop it at our hub. Buyers pay in the app and pick it up there. Nobody comes to your home.</p>
+    <p class="hub-line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Hub location: coming soon</p>
 
     <form id="launch" class="launch" novalidate>
       <h2 id="launch-list" class="launch-title">Join the App Launch List</h2>
@@ -59,11 +60,33 @@
   <h2 id="why">Why use kinda new?</h2>
   <p class="lead">Everything that makes Marketplace selling stressful, handled.</p>
 
-  <ol class="steps">
-    <li><span class="ico ico-sky"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><b>Snap it</b><span>AI suggests a fair price</span></li>
-    <li><span class="ico ico-navy"><svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6v10H3z"/><path d="M9 20v-6h6v6"/></svg></span><b>Drop it at the hub</b><span>Only after it sells</span></li>
-    <li><span class="ico ico-green"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/></svg></span><b>Get paid</b><span>After the buyer picks it up</span></li>
-  </ol>
+  <div class="walk">
+    <div class="walk-item" aria-hidden="true">
+      <div class="walk-ph"><svg viewBox="0 0 64 64"><circle cx="18" cy="40" r="10" fill="none" stroke="#1B2A4A" stroke-width="3.5"/><circle cx="46" cy="40" r="10" fill="none" stroke="#1B2A4A" stroke-width="3.5"/><path d="M18 40l10-16h14l4 16M28 24l8 16 6-16M24 20h8" fill="none" stroke="#2F7FC1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="walk-cap"><b>Kids' road bike</b><span>Outgrown, in good shape</span></div>
+    </div>
+    <div>
+      <p class="eyebrow">How it works, with one real-life example</p>
+      <h3 class="walk-title">Your kid outgrew their bike. Here's how it sells.</h3>
+      <ol class="walk-steps">
+        <li><b>Snap it</b><span>Take a few photos in the app. AI suggests a fair price: <strong>$120</strong>. You can change it.</span></li>
+        <li><b>It sells</b><span>A buyer pays $120 in the app. We hold the money. No DMs, no haggling, no "is this still available?"</span></li>
+        <li><b>Drop it at the hub</b><span>Only after it sells. <em class="soon">Hub location coming soon.</em></span></li>
+        <li><b>The buyer picks it up</b><span>They check it at the hub before they accept it. They never get your address or phone number.</span></li>
+        <li><b>You get paid $105</b><span>After pickup. That's $120 minus our 12.5% fee.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="payout" id="fees">
+    <h3>What it costs</h3>
+    <div class="payout-rows">
+      <div><span>Bike sells for</span><b>$120.00</b></div>
+      <div><span>kinda new fee (12.5%)</span><b>−$15.00</b></div>
+      <div class="total"><span>You keep</span><b>$105.00</b></div>
+    </div>
+    <p class="muted small">No listing fees. No buyer fees. You only pay when it sells. It's 12.5% so you never have a stranger at your door or answer "is this still available?" again.</p>
+  </div>
 
   <div class="perks">
     <div class="perk"><span class="ico ico-sky"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M4 4l16 16"/></svg></span><b>No strangers at your home</b></div>
@@ -72,6 +95,44 @@
     <div class="perk"><span class="ico ico-sky"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-7 7z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></span><b>One price, no haggling</b></div>
   </div>
   <p class="small muted fineprint">We don't authenticate items. We check each one matches its listing, and buyers inspect before they accept.</p>
+</section>
+
+<section class="band-soft"><div class="wrap section">
+  <p class="eyebrow">Built in the open</p>
+  <h2 id="roadmap">What works at launch, and what's coming</h2>
+  <p class="lead">We'll tell you plainly what's ready and what isn't. This page will change when that changes.</p>
+  <div class="roadmap">
+    <div class="rm-col">
+      <h3><span class="pill pill-now">At launch</span></h3>
+      <ul>
+        <li>Snap photos and get an AI price suggestion</li>
+        <li>Buyers pay in the app. We hold the money until pickup</li>
+        <li>Drop-off and pickup at one Atlanta hub <em class="soon">(location coming soon)</em></li>
+        <li>Payouts by Zelle or PayPal while we're in beta</li>
+      </ul>
+    </div>
+    <div class="rm-col">
+      <h3><span class="pill pill-next">Planned, not in the app yet</span></h3>
+      <ul>
+        <li>More drop-off spots at partner shops around town</li>
+        <li>Shipping for smaller items</li>
+        <li>Pickup from your home for big, heavy items</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap section closer">
+  <h2>Got something sitting in a closet?</h2>
+  <p class="lead">Join the App Launch List. You'll get the download link the day we go live, plus <strong>$5 in store credit</strong>.</p>
+  <form class="launch launch-closer" novalidate>
+    <div class="launch-row">
+      <label for="l-email-2" class="sr-only">Your email</label>
+      <input type="email" id="l-email-2" autocomplete="email" placeholder="you@email.com" required>
+      <button class="btn" type="submit">Join the list</button>
+    </div>
+    <p class="form-msg" role="status"></p>
+  </form>
 </section>
 
 </main>
@@ -95,6 +156,6 @@
     <span class="legal">© 2026 Kinda New, LLC · Early beta</span>
   </div></div>
 </footer>
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
