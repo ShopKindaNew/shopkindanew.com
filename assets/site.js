@@ -47,6 +47,18 @@ document.querySelectorAll(".help-btn").forEach(b => b.addEventListener("click", 
   b.setAttribute("aria-expanded", String(open)); pop.hidden = !open;
 }));
 
+/* Phone fields: keep digits only and format as 404-555-0123 while typing */
+const fmtPhone = v => {
+  let d = v.replace(/\D/g, "");
+  if (d.length === 11 && d[0] === "1") d = d.slice(1);
+  d = d.slice(0, 10);
+  return d.length > 6 ? d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6) : d.length > 3 ? d.slice(0, 3) + "-" + d.slice(3) : d;
+};
+document.querySelectorAll("input[type=tel]").forEach(t => {
+  t.addEventListener("input", () => { t.value = fmtPhone(t.value); });
+  t.addEventListener("blur", () => { t.value = fmtPhone(t.value); });
+});
+
 /* Home page: launch list. Sends name (optional), email (required), phone (optional)
    and text consent to the kinda new App Launch List sheet,
    or opens a pre-filled email if the sheet link isn't set yet. */
@@ -56,7 +68,7 @@ document.querySelectorAll("form.launch").forEach(lForm => lForm.addEventListener
   const input = lForm.querySelector("input[type=email]"), btn = lForm.querySelector("button[type=submit]"), out = lForm.querySelector(".form-msg");
   const em = input.value.trim(), phone = val("phone"), textBox = lForm.querySelector("[name=ok_to_text]");
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.textContent = "Add a valid email first."; input.focus(); return; }
-  if (phone && phone.replace(/\D/g, "").length < 10) { out.textContent = "Check your phone number, or leave it blank."; return; }
+  if (phone && phone.replace(/\D/g, "").length !== 10) { out.textContent = "Phone numbers need all 10 digits, like 404-555-0123. Or leave it blank."; lForm.querySelector("[name=phone]").focus(); return; }
   if (textBox && textBox.checked && !phone) { out.textContent = "Add a phone number so we can text you, or uncheck the box."; return; }
   const data = {
     first_name: val("first_name"), last_name: val("last_name"), email: em, phone,
