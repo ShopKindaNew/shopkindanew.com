@@ -23,10 +23,10 @@ function doPost(e) {
     const sheet = SpreadsheetApp.getActive().getSheetByName(TAB);
     const now = new Date(), tz = "America/New_York";
     const date = Utilities.formatDate(now, tz, "MM/dd/yyyy"), time = Utilities.formatDate(now, tz, "h:mm a");
-    sheet.appendRow([date, time, clean(p.first_name), clean(p.last_name), email, phone, okToText, clean(p.source), false]);
+    sheet.appendRow([time, date, clean(p.first_name), clean(p.last_name), email, phone, okToText, clean(p.source), false]);
     const row = sheet.getLastRow();
-    sheet.getRange(row, 1).setNumberFormat("mm/dd/yyyy");
-    sheet.getRange(row, 2).setNumberFormat("h:mm am/pm");
+    sheet.getRange(row, 1).setNumberFormat("h:mm am/pm");
+    sheet.getRange(row, 2).setNumberFormat("mm/dd/yyyy");
     sheet.getRange(row, 9).insertCheckboxes();
   } finally {
     lock.releaseLock();
