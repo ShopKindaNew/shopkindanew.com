@@ -5,7 +5,7 @@ setHdr(); addEventListener("resize", setHdr);
 /* Kinda New site settings. Paste the real form links here when they exist. */
 const KN = {
   intakeFormUrl: "",      // Tally seller intake form, e.g. "https://tally.so/r/xxxxxx"
-  launchListUrl: "",      // Google Apps Script web app URL for the launch list sheet (ends in /exec)
+  launchListUrl: "https://script.google.com/macros/s/AKfycbxgaXuDOuoiV3FmgUqhNlJ11RGCD6qVLyqKTxrcTcrcKUe48saqSUAiFvZ1vAZPimEP/exec",      // Google Apps Script web app URL for the launch list sheet (ends in /exec)
   email: "hello@shopkindanew.com"
 };
 
