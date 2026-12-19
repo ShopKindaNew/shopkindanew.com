@@ -41,22 +41,39 @@ if (sForm) {
   });
 }
 
-/* Home page: launch list. Saves the email to the Kinda New launch list sheet,
-   or opens a pre-filled email if the sheet link isn't set. */
+/* Home page: "How we use your info" helper next to the launch list */
+document.querySelectorAll(".help-btn").forEach(b => b.addEventListener("click", () => {
+  const pop = document.getElementById(b.getAttribute("aria-controls")), open = b.getAttribute("aria-expanded") !== "true";
+  b.setAttribute("aria-expanded", String(open)); pop.hidden = !open;
+}));
+
+/* Home page: launch list. Sends name (optional), email (required), phone (optional)
+   and text consent to the kinda new App Launch List sheet,
+   or opens a pre-filled email if the sheet link isn't set yet. */
 document.querySelectorAll("form.launch").forEach(lForm => lForm.addEventListener("submit", e => {
   e.preventDefault();
+  const val = n => { const el = lForm.querySelector("[name=" + n + "]"); return el ? el.value.trim() : ""; };
   const input = lForm.querySelector("input[type=email]"), btn = lForm.querySelector("button[type=submit]"), out = lForm.querySelector(".form-msg");
-  const em = input.value.trim();
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.textContent = "Add a valid email first."; return; }
+  const em = input.value.trim(), phone = val("phone"), textBox = lForm.querySelector("[name=ok_to_text]");
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { out.textContent = "Add a valid email first."; input.focus(); return; }
+  if (phone && phone.replace(/\D/g, "").length < 10) { out.textContent = "Check your phone number, or leave it blank."; return; }
+  if (textBox && textBox.checked && !phone) { out.textContent = "Add a phone number so we can text you, or uncheck the box."; return; }
+  const data = {
+    first_name: val("first_name"), last_name: val("last_name"), email: em, phone,
+    ok_to_text: textBox && textBox.checked && phone ? "yes" : "no",
+    source: lForm.id === "launch" ? "website-top" : "website-bottom",
+    website: val("website")
+  };
   if (!KN.launchListUrl) {
-    location.href = "mailto:" + KN.email + "?subject=" + encodeURIComponent("Add me to the Kinda New launch list") + "&body=" + encodeURIComponent("Please add " + em + " to the launch list and my $5 store credit.");
+    const name = [data.first_name, data.last_name].filter(Boolean).join(" ");
+    location.href = "mailto:" + KN.email + "?subject=" + encodeURIComponent("Add me to the kinda new launch list") +
+      "&body=" + encodeURIComponent("Please add me to the launch list and my $5 store credit.\n\n" + (name ? "Name: " + name + "\n" : "") + "Email: " + em + (phone ? "\nPhone: " + phone + "\nOK to text: " + (data.ok_to_text === "yes" ? "Yes" : "No") : ""));
     out.textContent = "Your email app should open with the note ready. Hit send and you're on the list.";
     return;
   }
   btn.disabled = true; out.textContent = "Adding you…";
-  const source = lForm.id === "launch" ? "website-top" : "website-bottom";
-  fetch(KN.launchListUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams({ email: em, source }) })
-    .then(() => { input.value = ""; out.textContent = "You're on the list! We'll email your download link and $5 credit at launch."; })
+  fetch(KN.launchListUrl, { method: "POST", mode: "no-cors", body: new URLSearchParams(data) })
+    .then(() => { lForm.reset(); out.textContent = "You're on the list! We'll email your download link and $5 credit at launch."; })
     .catch(() => { out.textContent = "That didn't go through. Try again, or email " + KN.email + "."; })
     .finally(() => { btn.disabled = false; });
 }));

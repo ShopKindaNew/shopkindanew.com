@@ -79,7 +79,7 @@ p{margin:0}
 
 /* forms */
 label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
-input[type=text],input[type=email],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #C9D6E6;border-radius:12px;background:#fff;color:#1B2A4A}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1px solid #C9D6E6;border-radius:12px;background:#fff;color:#1B2A4A}
 textarea{min-height:120px;resize:vertical}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{font:inherit;font-weight:600;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid #C9D6E6;background:#fff;color:#1B2A4A;cursor:pointer}
@@ -98,6 +98,21 @@ textarea{min-height:120px;resize:vertical}
 .launch-row{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
 .launch-row input{flex:1 1 220px}
 .launch-row .btn{flex:0 0 auto}
+.launch-fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:6px}
+.launch-fields .field-wide{grid-column:1/-1}
+.launch-fields label{margin:12px 0 6px}
+.opt{font-weight:500;color:#5A6B85}
+.req{font-weight:500;color:#1F5F99}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.4;color:#3A4A66;cursor:pointer}
+.consent input{width:20px;height:20px;margin-top:1px;flex:0 0 auto;accent-color:#1B2A4A}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.privacy-help{position:relative;display:flex;align-items:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.help-btn{font:inherit;font-weight:800;font-size:14px;width:26px;height:26px;border-radius:50%;border:1.5px solid #1B2A4A;background:#fff;color:#1B2A4A;cursor:pointer;line-height:1;padding:0}
+.help-btn[aria-expanded=true]{background:#1B2A4A;color:#fff}
+.help-label{font-size:14px;color:#3A4A66}
+.help-pop{flex-basis:100%;margin:4px 0 0;background:#F2F6FB;border:1px solid #D6E2F2;border-radius:12px;padding:10px 12px;font-size:14px;color:#1B2A4A}
+.launch-submit{margin-top:16px}
+@media (max-width:560px){.launch-fields{grid-template-columns:1fr}.launch-submit{width:100%}}
 
 /* phone mockup */
 .phone-wrap{display:flex;justify-content:center}

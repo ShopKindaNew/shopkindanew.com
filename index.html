@@ -8,7 +8,7 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 </head>
 <body>
 <header class="site-header"><div class="wrap">
@@ -27,11 +27,35 @@
     <form id="launch" class="launch" novalidate>
       <h2 id="launch-list" class="launch-title">Join the App Launch List</h2>
       <p class="muted">Get the download link the day we go live, plus <strong>$5 in store credit</strong>.</p>
-      <div class="launch-row">
-        <label for="l-email" class="sr-only">Your email</label>
-        <input type="email" id="l-email" autocomplete="email" placeholder="you@email.com" required>
-        <button class="btn" type="submit">Join the list</button>
+      <div class="launch-fields">
+        <div class="field">
+          <label for="l-first">First name <span class="opt">(optional)</span></label>
+          <input type="text" id="l-first" name="first_name" autocomplete="given-name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="l-last">Last name <span class="opt">(optional)</span></label>
+          <input type="text" id="l-last" name="last_name" autocomplete="family-name" maxlength="60">
+        </div>
+        <div class="field field-wide">
+          <label for="l-email">Email <span class="req">(required)</span></label>
+          <input type="email" id="l-email" name="email" autocomplete="email" placeholder="you@email.com" required>
+        </div>
+        <div class="field field-wide">
+          <label for="l-phone">Phone <span class="opt">(optional)</span></label>
+          <input type="tel" id="l-phone" name="phone" autocomplete="tel" placeholder="(404) 555-0123" maxlength="20">
+        </div>
+        <label class="consent field-wide" for="l-text">
+          <input type="checkbox" id="l-text" name="ok_to_text" value="yes">
+          <span>Text me launch updates. Msg &amp; data rates may apply. Reply STOP to opt out anytime.</span>
+        </label>
+        <div class="hp" aria-hidden="true"><label for="l-website">Leave this empty</label><input type="text" id="l-website" name="website" tabindex="-1" autocomplete="off"></div>
       </div>
+      <div class="privacy-help">
+        <button type="button" class="help-btn" aria-expanded="false" aria-controls="l-help" aria-label="How we use your info">?</button>
+        <span class="help-label">How we use your info</span>
+        <p id="l-help" class="help-pop" hidden>We will never sell your information. It's only used for the kinda new launch list, and only by us.</p>
+      </div>
+      <button class="btn launch-submit" type="submit">Join the list</button>
       <p class="form-msg" role="status"></p>
     </form>
   </div>
@@ -157,6 +181,6 @@
     <span class="legal">© 2026 Kinda New, LLC · Early beta</span>
   </div></div>
 </footer>
-<script src="assets/site.js?v=5"></script>
+<script src="assets/site.js?v=6"></script>
 </body>
 </html>
